@@ -1,0 +1,28 @@
+spring:
+    application:
+        name: crm
+    datasource:
+        url: jdbc:postgresql://aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres?user=postgres.wyrwdyujvdeufhtpczye&password=8UucfQSXd$M%25UBT&sslmode=require
+        driver-class-name: org.postgresql.Driver
+
+        hikari:
+            maximum-pool-size: 4
+            minimum-idle: 2
+            idle-timeout: 30000
+            connection-timeout: 20000
+
+    ai:
+        vectorstore:
+            pgvector:
+                table-name: vector_store
+                dimension: 768
+                initialize-schema: true
+        ollama:
+            base-url: http://localhost:11434
+            embedding:
+                options:
+                    model: nomic-embed-text
+
+logging:
+    level:
+        com.rikkei.crm: DEBUG
